@@ -2,6 +2,10 @@
 
 Dashboard interativo e automatizado para análise da produção científica em Ciências Sociais, integrando as bases QUALIS/CAPES (FI1) e SCImago/SJR (FI2).
 
+🌍 **Acesse o Dashboard Online:** [https://social-science-insights.vercel.app/](https://social-science-insights.vercel.app/)
+
+---
+
 ##  Visualização do Dashboard
 
 ![Dashboard Geral](./screenshots/dashboard_main.png)
@@ -27,7 +31,7 @@ social-science-insights/
 │   └── main.tsx                    # Ponto de entrada da aplicação
 ├── screenshots/                    # Capturas de tela para o README
 ├── etl.py                          # Script Python para Limpeza e Cruzamento de Bases
-├── DOCUMENTO_RESUMO.md             # Relatório de Insights e Limitações (Obra Principal)
+├── DOCUMENTO_RESUMO.md             # Relatório de Insights e Limitações
 ├── CLEANING_REPORT.md              # Documentação técnica do tratamento de dados
 ├── README.md                       # Instruções e Visão Geral
 ├── package.json                    # Dependências e Scripts
@@ -43,14 +47,40 @@ social-science-insights/
 - **Matriz de Correlação:** Heatmap estatístico entre métricas-chave.
 - **Filtros Avançados:** Filtro por classificação QUALIS e Drill-down por Região/País.
 
-##  Processamento de Dados (ETL)
-- O script **`etl.py`** automatiza a limpeza (vírgulas decimais, normalização de ISSN) e consolida os dados em um banco **SQLite** (`producao_cientifica.sqlite`).
-- **Para rodar o ETL:** `python3 etl.py`
+---
 
-##  Como Rodar o Dashboard
-1.  **Instalar dependências:** `npm install`
-2.  **Iniciar desenvolvimento:** `npm run dev`
-3.  **Acesse:** `http://localhost:5173`
+##  Como Rodar o Projeto (Guia de Instalação)
+
+Siga os passos abaixo para executar o projeto em sua máquina local:
+
+### 1. Clonar o Repositório
+```bash
+git clone https://github.com/Quelmy/social-science-insights.git
+cd social-science-insights
+```
+
+### 2. Instalar Dependências (Frontend)
+Certifique-se de ter o **Node.js** instalado em sua máquina.
+```bash
+npm install
+```
+
+### 3. Rodar o Dashboard
+```bash
+npm run dev
+```
+O dashboard estará acessível em: **`http://localhost:5173`** (ou `8080` dependendo do seu ambiente).
+
+### 4. Processamento de Dados (Opcional)
+Caso queira atualizar os dados ou visualizar o processo de limpeza e banco de dados, você precisará do **Python 3**:
+```bash
+python3 etl.py
+```
+Isso recalculará o arquivo `dashboardData.json` e o banco `producao_cientifica.sqlite`.
+
+---
 
 ##  Entrega do Teste
-- **Documento Resumo:** Confira os detalhes em **[DOCUMENTO_RESUMO.md](./DOCUMENTO_RESUMO.md)**.
+- **🔗 Link Hospedado:** [social-science-insights.vercel.app](https://social-science-insights.vercel.app/)
+- **Documento Resumo (Insights):** Confira os detalhes em **[DOCUMENTO_RESUMO.md](./DOCUMENTO_RESUMO.md)**.
+- **Relatório Técnico:** Detalhes da limpeza de dados em **[CLEANING_REPORT.md](./CLEANING_REPORT.md)**.
